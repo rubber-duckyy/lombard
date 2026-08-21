@@ -1,64 +1,52 @@
 # SETUP
 
 - Clone the repo:
-
 ```shell
 git clone https://github.com/rubber-duckyy/lombard.git
 ```
 
-- Navigate to the lombard directory and unzip lab
-
+- Navigate to the lombard directory
 ```shell
-cd lombard;unzip lab.zip
+cd lombard
 ```
 
-- Navigate to the lab directory.
+
 
 # AUTOMATED INSTALLATION
-- todo
+- run the `setup.sh` script
+```shell
+chmod +x setup.sh
+sudo ./setup.sh
+```
 
 # MANUAL INSTALLATION
-1. Install docker engine
 
-```
-sudo apt update -y && sudo apt install docker.io -y
-```
-
-2. Install other dependencies for docker
-
-```
-sudo apt-get install ca-certificates curl gnupg lsb-release -y
+1. Install required dependencies
+```shell
+sudo apt update -y && sudo apt install docker.io unzip docker-compose composer php-cli php-mbstring php-xml -y && sudo apt-get install ca-certificates curl gnupg lsb-release -y
 ```
 
-3. Test docker installation and then start and enable the service (enabling it will make it start automatically on login)
-
-```
-sudo docker run hello-world
-```
-
-4. Install docker compose
-
-```
-DOCKER_CONFIG=${DOCKER_CONFIG:-$HOME/.docker}; mkdir -p $DOCKER_CONFIG/cli-plugins; curl -SL https://github.com/docker/compose/releases/download/v2.39.2/docker-compose-linux-x86_64 -o $DOCKER_CONFIG/cli-plugins/docker-compose; chmod +x $DOCKER_CONFIG/cli-plugins/docker-compose
+2. Unzip the lab
+```shell
+unzip lab.zip && cd lab
 ```
 
-5. Verify docker compose installation
-
-```
-docker compose version
-```
-
-6. Start the entire lab environment
-
-```
-cd /PATH/TO/LAB
-```
-> the lab directory contains a file called `docker-compose.yml`
-
-```
-docker compose up --build -d
+3. verify `docker` and `docker-compose` installation
+```shell
+sudo docker --help && sudo docker-compose --help
 ```
 
+4. Install docker specific dependencies
+```shell
+cd DVWA/vulnerabilities/api
+composer install --ignore-platform-reqs
+cd ../../../
+```
+
+5. Start the lab
+```shell
+sudo docker-compose up --build -d
+```
 This command will
 - download the required images
 - build the container
@@ -77,6 +65,7 @@ This command will
 ### DEFAULT CREDENTIALS
 
 - DVWA: admin ~ password
+- DVWA (alt user): 1337 ~ charley
 - bWAPP: bee ~ bug
 
 ---
